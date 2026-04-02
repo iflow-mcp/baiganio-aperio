@@ -1,9 +1,12 @@
 {
-  "name": "aperio",
+  "name": "@iflow-mcp/baiganio-aperio",
   "version": "2.33.0",
   "description": "Personal AI memory layer — Postgres + MCP + Claude",
   "type": "module",
   "license": "MIT",
+  "bin": {
+    "iflow-mcp-baiganio-aperio": "./mcp/index.js"
+  },
   "scripts": {
     "mcp": "node mcp/index.js",
     "start": "node server.js",

@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -54,7 +55,7 @@ if (embCount === 0 && total > 0) {
       }
       console.error(`✅ Auto-backfill complete: ${success} embedded${failed ? `, ${failed} failed` : ""}.`);
     } catch (err) {
-      console.error(`⚠️  Auto-backfill error: ${err.message}`);
+      console.error(`⚠️ Auto-backfill error: ${err.message}`);
     }
   });
 } else if (embCount === 0 && total === 0) {
@@ -82,14 +83,14 @@ async function generateEmbedding(text, inputType = "document") {
       const data = await response.json();
       return data.embeddings?.[0];
     } catch (err) {
-      console.error("⚠️  Ollama embedding failed:", err.message, "| model:", model, "| url:", baseUrl);
+      console.error("⚠️ Ollama embedding failed:", err.message, "| model:", model, "| url:", baseUrl);
       return null;
     }
   }
 
   // ─── Voyage AI (default) ────────────────────────────────────────────────────
   if (!process.env.VOYAGE_API_KEY) {
-    console.error("⚠️  VOYAGE_API_KEY not set — skipping embedding");
+    console.error("⚠️ VOYAGE_API_KEY not set — skipping embedding");
     return null;
   }
   try {
@@ -109,7 +110,7 @@ async function generateEmbedding(text, inputType = "document") {
     const data = await response.json();
     return data.data[0].embedding;
   } catch (err) {
-    console.error("⚠️  Voyage embedding failed:", err.message);
+    console.error("⚠️ Voyage embedding failed:", err.message);
     return null;
   }
 }
@@ -348,7 +349,7 @@ server.registerTool(
     if (stat.size > 500_000)
       return { content: [{ type: "text", text: `❌ File too large (${Math.round(stat.size / 1024)}KB). Max 500KB.` }] };
 
-    const lines = readFileSync(filePath, "utf-8").split("\n");
+    const lines = readFileSync(filePath, "utf8").split("\n");
     const limit = Math.min(max_lines ?? READ_FILE_CHUNK_SIZE, READ_FILE_CHUNK_SIZE);
     const start = Math.min(offset, lines.length, READ_FILE_MAX_OFFSET);
     const end   = start + limit;
@@ -407,7 +408,7 @@ server.registerTool(
           tree += `${"  ".repeat(depth)}${icon} ${entry}\n`;
           if (read_key_files && KEY_FILES.has(entry)) {
             try {
-              const content = readFileSync(fullPath, "utf-8").split("\n").slice(0, 100).join("\n");
+              const content = readFileSync(fullPath, "utf8").split("\n").slice(0, 100).join("\n");
               keyFileContents.push(`\n--- ${entry} ---\n${content}`);
             } catch {}
           }
